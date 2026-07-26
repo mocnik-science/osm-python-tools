@@ -70,7 +70,11 @@ class Element(ElementShallow):
     def visible(self):
         return self.__getElement('visible')
     def version(self):
-        return int(self.__getElement('version'))
+        version = self.__getElement('version')
+        if version is None:
+            return None
+        else:
+            return int(version)
     def changeset(self):
         return self.__getElement('changeset')
     def timestamp(self):

@@ -36,3 +36,9 @@ def test_elementCreate(type, id):
     assert ns[0].typeId() == n.typeId()
     assert ns[0].typeIdShort() == n.typeIdShort()
     assert ns[0].areaId() == n.areaId()
+
+def test_elementVersion():
+  e = Element(json={'type': 'node', 'id': 42467507, 'version': 123})
+  assert e.version() == 123
+  e = Element(json={'type': 'way', 'id': 731168237})
+  assert e.version() == None

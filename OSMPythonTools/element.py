@@ -132,15 +132,20 @@ class Element(ElementShallow):
         if members is None or len(members) == 0:
             return []
         api = SingletonApi()
+
+        def memberQuery(m):
+            # Only ways and relations have a /full endpoint in the OSM API.
+            return m['type'] + '/' + str(m['ref']) + ('' if m['type'] == 'node' else '/full')
+
         if shallow:
-            return list(map(lambda m: api.query(m['type'] + '/' + str(m['ref']) + '/full', shallow='''
+            return list(map(lambda m: api.query(memberQuery(m), shallow='''
 <?xml version="1.0" encoding="UTF-8"?>
 <osm>
     <''' + m['type'] + ''' id="''' + str(m['ref']) + '''"/>
 </osm>
             '''), members))
         else:
-            return list(map(lambda m: api.query(m['type'] + '/' + str(m['ref']) + '/full'), members))
+            return [api.query(memberQuery(m)) for m in members]
     def countMembers(self):
         members = self.__members()
         return len(members) if members is not None else None
